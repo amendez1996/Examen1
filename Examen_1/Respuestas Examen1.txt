@@ -1,0 +1,30 @@
+Parte I
+
+1.El sistema ayuda a la asociación solidarista a llevar un control sencillo de los préstamos de libros por parte de sus socios. Permite registrar el nombre del socio, el libro solicitado, su tipo y el estado del préstamo. Facilita consultar todos los préstamos activos, finalizados o cancelados y modificar el estado cuando sea necesario. Así se evita pérdida de información y se mantiene un registro organizado y accesible de los préstamos dentro de la asociación.
+
+3.Escogí un vector tipos[] contiene los tipos de libros (para que no se cerrara solo en unos cuantos libros), y cada elemento tiene un índice (0, 1, 2, 3, 4, 5). En la matriz de prestamos, la columna que guarda el tipo del libro usa ese índice para identificar a qué tipo corresponde cada préstamo. Así, el índice del vector relaciona cada préstamo con su tipo sin repetir toda la lista.
+
+4.Usar un vector y una matriz es suficiente porque el vector permite almacenar datos fijos y de referencia (como los tipos de libros) y la matriz guarda de manera ordenada los registros de los préstamos (socio, libro, tipo, estado). Para un sistema pequeño y sencillo como este, no se necesita la complejidad de listas ni clases, con estas estructuras se puede almacenar, relacionar toda la información forma clara.
+
+Parte II
+
+1.Errores:
+A)Usar <= catalogo.Length hace que i alcance un índice fuera del arreglo. Debe ser i < catalogo.Length.
+B)Convertir de double a int hace que se pierda la parte decimal. También, MostrarRegistros solo muestra el código y no la cantidad ni el precio, lo cual hace que el registro no muestre toda la información.
+C)El contador se pasa por valor, así que el incremento dentro de RegistrarEvento no afecta al contador de Main, siempre se va a sobrescribir la primera fila de la matriz, en lugar de avanzar al siguiente registro.
+
+2.La función CalcularTotal() usa el índice del artículo guardado en la matriz para acceder al precio correspondiente en el vector precios. Luego multiplica ese precio por la cantidad registrada en la matriz para obtener el total de cada registro. Así, la matriz y el vector están vinculados mediante el índice del artículo.
+
+Parte III
+
+1.Usar una matriz y un vector enlazados tiene varias ventajas, primero, es muy fácil de entender, porque la matriz guarda los datos de cada registro (como el índice del artículo y la cantidad) y el vector guarda los precios de cada artículo. No necesitamos crear clases ni estructuras para almacenar la información. Usando el índice de la matriz podemos acceder rápidamente al vector, lo que hace que los cálculos sean más simples. También ocupa menos memoria y es más rápido para programas pequeños. Me ayudó a organizar los datos de forma sencilla y a entenderlo de una forma mas simple.
+
+2.El índice numérico de la matriz evita inconsistencias porque en lugar de comparar directamente el texto del artículo, solo se trabaja con números y estos representan la posición en el vector, aunque haya errores en el texto, el programa siempre usa el índice para encontrar el dato en el vector. Esto hace que las búsquedas sean confiables y sencillas, porque los números no cambian y siempre apuntan al mismo elemento del vector. 
+
+3.Lo más difícil del análisis fue leer y entender todo el código porque era bastante largo y había varias funciones interconectadas. Al principio me sentía un poco perdido, pero lo fui desglosando por partes, revisé la matriz y el vector, luego entendí cómo se registraban los datos, y  cómo se calculaba el total. Identifiqué paso a paso los errores y el vínculo entre la matriz y el vector, lo que me ayudó a comprender la lógica completa. Al dividirlo en partes, fue más fácil entenderlo y analizarlo correctamente.
+
+4.Si el sistema tuviera que exportar los datos a Excel, usaría un formato de tabla, donde cada fila representa un registro y cada columna tiene un tipo de información: Código, Precio y Cantidad. Esto es fácil de entender y de usar en Excel por el hecho de manejar las tablas, ordenarlas, filtrar o hacer cálculos rápidamente. Tambien, mantiene toda la información organizada y permite ver claramente cada registro sin confundir los datos.
+
+5.Dos habilidades que fortalecí con este examen fueron:
+Validación con do-while: Aprendí a asegurar que los datos ingresados por el usuario sean correctos, como verificar que el código exista en el catálogo antes de continuar. 
+Manejo de índices y vínculo entre matriz y vector: Practiqué cómo usar índices numéricos para conectar información en diferentes estructuras, lo que ayuda a organizar los datos, hacer cálculos sin errores y de forma sencilla.
